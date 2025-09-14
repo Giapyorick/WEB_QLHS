@@ -1,0 +1,51 @@
+﻿@model Giap1.Models.TblSubject
+<main class="main">
+<div class="container_center align-content-center text-center">
+    <h1 class="m-5"> Cập nhật thông tin môn hộc </h1>
+    @if (Model is null)
+    {
+        <p> Không tìm thấy ID </p>
+    }
+    else
+    {
+        <form method="post">
+
+            <div class="row m-5">
+                <div class="col-md-6">
+                    <label class="form-label">Mã môn học</label>
+                    <input type="text" class="form-control text-center" asp-for="SubjectId" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Tên môn học</label>
+                    <input type="text" class="form-control text-center" asp-for="SubjectName" />
+                </div>
+            </div>
+
+             <div class="row m-5">
+                 <div class="col-md-6">
+                     <label class="form-label">Học kỳ</label>
+                     <input type="text" class="form-control text-center" asp-for="Term" readonly />
+                 </div>
+                 <div class="col-md-6">
+                     <label class="form-label">Sách tham khảo</label>
+                     <input type="text" class="form-control text-center" asp-for="ReferenceBook" />
+                 </div>
+              </div>
+
+            <div class="m-5 d-flex justify-content-center">
+                <button class="btn btn-primary px-5 me-3" type="submit">Save</button>
+                <form method="post">
+                    <button class="btn btn-danger px-5" type="submit" asp-controller="TblSubject" asp-action="Delete">Delete</button>
+                </form>
+            </div>
+        </form>
+    }
+</div>
+</main>
+<style>
+    .main{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>

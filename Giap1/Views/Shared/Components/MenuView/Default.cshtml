@@ -1,0 +1,68 @@
+﻿@model IList<TblMenu>
+
+<header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+        <a asp-asp-area="" asp-controller="Home" asp-action="Index" class="logo d-flex align-items-center me-auto">
+            <h1 class="sitename">VN Edu</h1>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+            <ul>
+                @foreach(var menu in Model.Where(m => m.Levels == 1).OrderBy(m => m.MenuOrder))
+                {
+
+
+                    var pID = menu.MenuId;
+                    var sMenu = Model.Where(s => s.ParentId == pID).OrderBy(s => s.MenuOrder).ToList();
+                    if (sMenu.Count == 0)
+                    {
+                        <li><a asp-area="" asp-controller="@menu.ControllerName" asp-action="@menu.ActionName">@menu.MenuName</a></li>
+                    }
+                    else
+                    {
+                        <li class="dropdown">
+                            <a href="#"><span>@menu.MenuName</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                            <ul>
+                                @foreach(var smn in sMenu)
+                                {
+                                    <li><a asp-area="" asp-controller="@smn.ControllerName" asp-action="@smn.ActionName">@smn.MenuName</a></li>
+                                }
+                            </ul>
+                        </li>
+                    }
+                }
+                @* <li><a href="index.html" class="active">Home<br></a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="trainers.html">Trainers</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li class="dropdown">
+                    <a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                    <ul>
+                        <li><a href="#">Dropdown 1</a></li>
+                        <li class="dropdown">
+                            <a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                            <ul>
+                                <li><a href="#">Deep Dropdown 1</a></li>
+                                <li><a href="#">Deep Dropdown 2</a></li>
+                                <li><a href="#">Deep Dropdown 3</a></li>
+                                <li><a href="#">Deep Dropdown 4</a></li>
+                                <li><a href="#">Deep Dropdown 5</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Dropdown 2</a></li>
+                        <li><a href="#">Dropdown 3</a></li>
+                        <li><a href="#">Dropdown 4</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html">Contact</a></li> *@
+            </ul>
+            <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+        <a class="btn-getstarted" asp-controller="Account" asp-action="Login" >Đăng nhập</a>
+
+    </div>
+</header>

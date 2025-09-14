@@ -1,0 +1,193 @@
+﻿
+@using Giap1.Models
+@model IList<Giap1.Models.TblStudent>
+
+<main class="main">
+    <h1 class="text-center mt-4">Danh sách thông tin học sinh</h1>
+    
+        <div>
+        <form method="get" asp-controller="tblStudent" asp-action="List" class="mb-3">
+            <div class="d-flex justify-content-between m-4 align-items-center">
+                <div class="col-md-5">
+                    <input type="text" name="searchName" value="@ViewBag.SearchName" class="form-control" placeholder="Tìm theo tên học sinh">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Tìm kiếm</button>
+                </div>
+
+                <form method="get" asp-controller="tblStudent" asp-action="List" class="mb-3">
+                    <div class="col-md-2">
+                        <button type="submit" formaction="@Url.Action("List", "tblStudent")" class="btn btn-secondary w-100">Danh sách</button>
+                    </div>
+                </form>
+                @if(ViewBag.Role == "Admin")
+                {
+                    <a class="btn btn-secondary btn-sm" asp-area="Admin" asp-controller="tblStudent" asp-action="Add">Thêm học sinh</a>
+                }
+                <a class="btn btn-secondary btn-sm" asp-area="Admin" asp-controller="tblStudent" asp-action="ExportExcel">Xuất tệp Excel</a>
+
+            </div>
+        </form>
+
+        </div>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered" style="font-size: 14px; table-layout: fixed;">
+            <thead class="thead-light">
+                <tr>
+                    <th style="width: 40px;">STT</th>
+                    <th style="width: 80px;">Mã học sinh</th>
+                    <th style="width: 200px;">Tên học sinh</th>
+                    <th style="width: 100px;">Ngày sinh</th>
+                    <th style="width: 75px;">Giới tính</th>
+                    <th style="width: 200px;">Địa chỉ</th>
+                    <th style="width: 100px;">Số điện thoại</th>
+                    <th style="width: 300px;">Ảnh thẻ</th>
+                    <th style="width: 100px">Tên lớp</th>
+                    <th style="width: 250px">Tên phụ huynh</th>
+                    <th style="width:250px">Mở rộng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                 int index = 1;
+            @if (Model != null && Model.Any())
+                @foreach (var student in Model)
+                {
+                    <tr>
+                        <td>@index</td>
+                        <td>@student.StudentId</td>
+                        <td>@student.StudentName</td>
+                        <td>
+                            @if (student.DateOfBirth.HasValue)
+                            {
+                                @student.DateOfBirth.Value.ToString("dd-MM-yyyy")
+                            }
+                            else
+                            {
+                                @:Null
+                            }
+                        </td>
+                        <td>@student.Gender</td>
+                        <td>@student.Addresss</td>
+                        <td>@student.ParentPhoneNumber</td>
+                        <td>@student.ImgStudent</td>
+                                <td>
+                                    <select class="form-control" asp-for="@student.ClassId" asp-items="(IEnumerable<SelectListItem>)ViewBag.Classes" disabled required>
+                                        <option value="">Không có giá trị</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <select class="form-control" asp-for="@student.ParentId" asp-items="(IEnumerable<SelectListItem>)ViewBag.Parents" disabled required>
+                                        <option value="">Không có giá trị</option>
+                                    </select>
+                                </td>
+                                <td class="text-center align-middle">
+                                    <div class="button-group">
+                                        <a class="btn btn-primary btn-sm mb-2" asp-area="Admin" asp-controller="tblStudent" asp-action="Edit" asp-route-id="@student.StudentId">Edit</a>
+                                        <a class="btn btn-secondary btn-sm mb-2" asp-area="Admin" asp-controller="tblGrades" asp-action="Add" asp-route-id="@student.StudentId">Add Grades</a>
+                                        <a class="btn btn-secondary btn-sm mb-2" asp-area="Admin" asp-controller="tblGrades" asp-action="List" asp-route-searchStudent="@student.StudentId">Grades</a>
+                                    </div>
+                                </td>
+                    </tr>
+                } index++;
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+    <div class="pagination">
+        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            if (i == ViewBag.CurrentPage)
+            {
+                <span class="current-page">@i</span>
+            }
+            else
+            {
+                <a href="@Url.Action("List", new { page = i })" class="page-link">@i</a>
+            }
+        }
+    </div>
+</main>
+
+<style>
+    .table-responsive {
+        margin: auto;
+        max-width: 1000px;
+        overflow-x: auto;
+    }
+
+    .table {
+        margin: 20px 0;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    .thead-light {
+        background-color: #007bff;
+        color: white;
+    }
+
+    .table th, .table td {
+        padding: 10px;
+        vertical-align: middle;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: #f9f9f9;
+    }
+
+    .btn {
+        padding: 5px 10px;
+    }
+
+    img {
+        border-radius: 5px;
+    }
+    /* Phong cách cho thanh phân trang */
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 20px;
+    }
+
+        .pagination .page-link,
+        .pagination .current-page {
+            display: inline-block;
+            margin: 0 5px;
+            padding: 8px 12px;
+            text-decoration: none;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            color: #007bff;
+            font-size: 14px;
+        }
+
+            .pagination .page-link:hover {
+                background-color: #007bff;
+                color: #fff;
+                border-color: #007bff;
+            }
+
+        .pagination .current-page {
+            background-color: #007bff;
+            color: #fff;
+            font-weight: bold;
+            cursor: default;
+            border-color: #007bff;
+        }
+
+</style>

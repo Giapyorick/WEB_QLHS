@@ -1,0 +1,94 @@
+﻿@model Giap1.Models.TblMenu
+<main class="main">
+    <div class="container text-center m-2">
+        <h1 class="mt-4 mb-4">Cập nhật thực đơn</h1>
+        @if (Model is null)
+        {
+            <p class="text-danger">Không tìm thấy ID</p>
+        }
+        else
+        {
+            <div class="profile-card">
+                <form method="post">
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Mã thực đơn</label>
+                            <input type="text" class="form-control text-center" asp-for="MenuId" readonly />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label"> Tên thực đơn</label>
+                            <input type="text" class="form-control text-center" asp-for="MenuName"/>
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Trạng thái</label>
+                            <input type="text" class="form-control text-center" asp-for="IsActive" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Tên điều khiển</label>
+                            <input type="text" class="form-control text-center" asp-for="ControllerName"/>
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Tên hành động </label>
+                            <input type="text" class="form-control text-center" asp-for="ActionName"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Cấp bặc</label>
+                            <input type="text" class="form-control text-center" asp-for="Levels"/>
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Mã thực đơn cha</label>
+                            <input type="text" class="form-control text-center" asp-for="ParentId"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Địa chỉ liên kết</label>
+                            <input type="text" class="form-control text-center" asp-for="Link"/>
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Thứ tự</label>
+                            <input type="text" class="form-control text-center" asp-for="MenuOrder"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Vụ trí</label>
+                            <input type="text" class="form-control text-center" asp-for="Position"/>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex justify-content-center">
+                        <button class="btn btn-primary px-5 me-3" type="submit">Save</button>
+                        <form method="post">
+                            <button class="btn btn-danger px-5" type="submit" asp-controller="TblMenu" asp-action="Delete">Delete</button>
+                        </form>
+                    </div>
+                </form>
+            </div>
+        }
+    </div>
+</main>
+
+<style>
+    .profile-card {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        background-color: #f9f9f9;
+        max-width: 900px;
+        margin: auto;
+    }
+
+    .form-label {
+        font-weight: bold;
+    }
+</style>

@@ -1,0 +1,73 @@
+﻿@model Giap1.Models.AddNewParent
+<main class="main">
+    <div class="container text-center">
+        <h1 class="mt-4 mb-4">Thêm phụ huynh</h1>
+        
+        <div class="profile-card">
+            <form method="get" asp-controller="tblParents" asp-action="List" class="mb-3">
+                <div class="d-flex justify-content-between m-4 align-items-center">
+                    <a class="btn btn-secondary btn-sm" asp-area="Admin" asp-controller="tblParents" asp-action="ViewImport">Nhập bằng tệp Excel</a>
+                </div>
+            </form>
+            <form method="post" enctype="multipart/form-data" class="text-start">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mt-3">
+                            <label class="form-label">Tên phụ huynh</label>
+                            <input type="text" class="form-control" asp-for="ParentName" required />
+                        </div>
+                        <div class="form-group mt-3">
+                            <label class="form-label">Địa chỉ</label>
+                            <input type="text" class="form-control" asp-for="Addresss" required />
+                        </div>
+                        <div class="form-group mt-3">
+                            <label class="form-label">Số điện thoại</label>
+                            <input type="text" class="form-control" asp-for="PhoneNumber" required />
+                        </div>
+                       
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mt-3">
+                            <label class="form-label">Thư điện tử</label>
+                            <input type="text" class="form-control" asp-for="Email" required />
+                        </div>
+                        <div class="form-group mt-3">
+                            <label class="form-label">Chọn ảnh:</label>
+                            <input type="file" class="form-control" asp-for="formFile" />
+                            <span asp-validation-for="formFile" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <p>@error.ErrorMessage</p>
+                        }
+                    </div>
+                }
+                <div class="mt-4 text-center">
+                    <button type="submit" class="btn btn-primary px-5">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+
+<style>
+    .profile-card {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        background-color: #f9f9f9;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .form-label {
+        font-weight: bold;
+    }
+</style>

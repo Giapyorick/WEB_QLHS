@@ -1,0 +1,40 @@
+@using Giap1.Areas.Admin.Models
+@model IList<tblAdminMenu>
+
+<nav id="navmenu" class="navmenu">
+    <ul>
+        @foreach (var item in Model.Where(m => m.ItemLevel == 1).OrderBy(m => m.ItemOrder))
+        {
+            var pID = item.AdminMenuID;
+            var smenu = Model.Where(p => p.ParentLevel == pID).OrderBy(p => p.ItemOrder).ToList();
+
+            var phanQuyen = Context.Session.GetString("Role");
+
+            if (phanQuyen == "Admin" || (item.Role != null && item.Role.Contains(phanQuyen)))
+            {
+                <li class="nav-item">
+                    <a class="nav-link collapsed" data-bs-target="#@item.ItemTaget" data-bs-toggle="collapse" href="#">
+                        <i class="@item.Icon"></i><span> &nbsp;@item.ItemMenu</span><i class="bi bi-chevron-down ms-auto"></i>
+                    </a>
+                    @if (smenu != null && smenu.Count > 0)
+                    {
+                        <ul id="@item.IdName" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+                            @foreach (var smn in smenu)
+                            {
+                                if (phanQuyen == "Admin" || (smn.Role != null && smn.Role.Contains(phanQuyen)))
+                                {
+                                    <li>
+                                        <a href="/Admin/@smn.ControllerName/@smn.ActionName">
+                                            <i class="bi bi-circle"></i><span>&nbsp;@smn.ItemMenu</span>
+                                        </a>
+                                    </li>
+                                }
+                            }
+                        </ul>
+                    }
+                </li>
+            }
+        }
+        <a href="@Url.Action("Logout", "LoginAdmin")" class="btn btn-logout">Log out</a>
+    </ul>
+</nav>

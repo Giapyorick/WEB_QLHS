@@ -1,0 +1,93 @@
+﻿@model Giap1.Models.AddNewTeacher
+<main class="main">
+    <div class="container text-center">
+        <h1 class="mt-4 mb-4">Thêm giáo viên</h1>
+        <div class="profile-card">
+            <form method="get" asp-controller="tblTeacher" asp-action="List" class="mb-3">
+                <div class="d-flex justify-content-between m-4 align-items-center">
+                    <a class="btn btn-secondary btn-sm" asp-area="Admin" asp-controller="tblTeacher" asp-action="ViewImport">Nhập bằng tệp Excel</a>
+                </div>
+            </form>
+            <form method="post" enctype="multipart/form-data" class="text-start">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mt-3">
+                            <label class="form-label">Tên giáo viên</label>
+                            <input type="text" class="form-control" asp-for="TeacherName" required />
+                            <span asp-validation-for="TeacherName" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mt-3">
+                            <label class="form-label">Giới tính</label>
+                            <select class="form-control" asp-for="Sex" required>
+                                <option value="null">-- Chọn giới tinh --</option>
+                                <option value="Nam">Nam</option>
+                                <option value="Nữ">Nữ</option>
+                            </select>
+                        </div>
+                        <div class="form-group mt-3">
+                            <label class="form-label">Vị trí</label>
+                            <input type="text" class="form-control" asp-for="Position" required />
+                            <span asp-validation-for="Position" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mt-3">
+                            <label class="form-label">Số điện thoại</label>
+                            <input type="number" class="form-control" asp-for="PhoneNumber" required />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mt-3">
+                            <label class="form-label">Thư điện tử</label>
+                            <input type="email" class="form-control" asp-for="Email" required />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mt-3">
+                            <label class="form-label">Mô tả</label>
+                            <input type="text" class="form-control" asp-for="Descriptions" />
+                            <span asp-validation-for="Descriptions" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mt-3">
+                            <label class="form-label">Chọn ảnh:</label>
+                            <input type="file" class="form-control" asp-for="formFile" />
+                            <span asp-validation-for="formFile" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mt-3">
+                            <label class="form-label">Trạng thái</label>
+                            <select class="form-control" asp-for="IsActive" required>
+                                <option value="true">True</option>
+                                <option value="false">False</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger mt-3">
+                        @TempData["ErrorMessage"]
+                    </div>
+                }
+                <div class="mt-4 text-center">
+                    <button type="submit" class="btn btn-primary px-5">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+
+<style>
+    .profile-card {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        background-color: #f9f9f9;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .form-label {
+        font-weight: bold;
+    }
+</style>
+

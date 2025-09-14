@@ -1,0 +1,40 @@
+﻿@model Giap1.Models.TblSubject
+
+<<main class="main">
+    <div class="container text-center">
+        <h1 class="mt-4 mb-4">Thêm môn học</h1>
+        <form method="get" asp-controller="tblReport" asp-action="List" class="mb-3">
+            <div class="d-flex justify-content-between m-4 align-items-center">
+                <a class="btn btn-secondary btn-sm" asp-area="Admin" asp-controller="tblSubject" asp-action="ViewImport">Nhập bằng tệp Excel</a>
+            </div>
+        </form>
+        <div class="profile-card">
+            <form method="post" class="text-start">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mt-3 text-center">
+                            <label class="form-label">Tên môn học</label>
+                            <input type="text" class="form-control" asp-for="SubjectName" required />
+                            <span asp-validation-for="SubjectName" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mt-3 text-center">
+                            <label class="form-label">Học kỳ</label>
+                            <input type="text" class="form-control" asp-for="Term" required />
+                            <span asp-validation-for="Term" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mt-3 text-center">
+                            <label class="form-label">Sách tham khảo</label>
+                            <input type="text" class="form-control" asp-for="ReferenceBook" required />
+                            <span asp-validation-for="ReferenceBook" class="text-danger"></span>
+                        </div>
+                    </div>
+                        
+        </div>
+
+        <div class="mt-4 text-center">
+            <button type="submit" class="btn btn-primary px-5">Save</button>
+        </div>
+    </form>
+</div>
+</div>
+</main>

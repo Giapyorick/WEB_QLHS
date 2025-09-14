@@ -1,0 +1,116 @@
+﻿@model Giap1.Areas.User.Models.ReportGradesModel
+<div style="height:200px"></div>
+<div class="report-container">
+    <h2 class="report-title">Chi Tiết Báo Cáo</h2>
+
+    <div class="report-info">
+        <div class="report-details">
+            <p><strong>Mã Báo Cáo:</strong> @Model.Report.ReportId</p>
+            <p><strong>Tên Sinh Viên:</strong> @Model.Student.StudentName</p>
+            <p class="text-danger"><strong>Nội Dung:</strong> @Model.Report.Content</p>
+            <p>@ViewBag.Student</p>
+        </div>
+        <div class="student-photo">
+            <img src="/@ViewBag.ImgStudent" alt="Ảnh học sinh" onerror="this.src='~/assets/img/R.png'" />
+            
+        </div>
+    </div>
+
+    <h3 class="grades-title">Điểm Số</h3>
+    <table class="table table-bordered table-hover">
+        <thead class="table-header">
+            <tr>
+                <th>Môn Học</th>
+                <th>Điểm</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var grade in Model.Grades)
+            {
+                <tr>
+                    <td>@grade.Subject?.SubjectName</td>
+                    <td>@grade.Grade</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .report-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #ffffff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        margin-top: 20px;
+    }
+
+    .report-details {
+        flex: 1;
+        font-size: 24px;
+    }
+
+    .student-photo {
+        margin-left: 20px;
+    }
+
+        .student-photo img {
+            width: 150px;
+            height: 200px;
+            border-radius: 10%;
+            object-fit: cover;
+            border: 2px solid #007bff;
+        }
+
+    .report-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .report-title {
+        font-size: 24px;
+        color: #343a40;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .report-info p {
+        margin: 0;
+        color: #495057;
+    }
+
+    .grades-title {
+        font-size: 20px;
+        color: #495057;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .table {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .table-header th {
+        background-color: #007bff;
+        color: #ffffff;
+        text-align: center;
+    }
+
+    .table td, .table th {
+        text-align: center;
+        padding: 10px;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f1f1f1;
+    }
+</style>

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35219.272
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Giap1", "Giap1.csproj", "{8B93A822-54B5-436F-AEDA-EAE0B46C3BCB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8B93A822-54B5-436F-AEDA-EAE0B46C3BCB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B93A822-54B5-436F-AEDA-EAE0B46C3BCB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B93A822-54B5-436F-AEDA-EAE0B46C3BCB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B93A822-54B5-436F-AEDA-EAE0B46C3BCB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {EFFA5F1B-6C56-4DFE-AA33-071553D0EE49}
+	EndGlobalSection
+EndGlobal

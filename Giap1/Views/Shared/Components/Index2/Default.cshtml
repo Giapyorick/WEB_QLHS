@@ -1,0 +1,65 @@
+﻿@model IList<TblIndex2>
+@{
+    var item = Model.Take(1).ToList();
+    @foreach(var i in item)
+    {
+        <section id="why-us" class="section why-us">
+
+            <div class="container">
+
+                <div class="row gy-4">
+
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="why-box">
+                            <h3>Tại sao bạn lại chọn chúng tôi?</h3>
+                            <p>
+                                Trường của quý vị có danh tiếng tốt về chất lượng giảng dạy và thành tích học thuật.
+                                Tôi tin rằng con tôi được học tập tại đây sẽ mang lại cho no một nền tảng vững chắc,
+                                giúp con tôi cạnh tranh lành mạnh với các đứa trẻ khác.
+                            </p>
+                            <div class="text-center">
+                                <a href="#" class="more-btn"><span>Tìm hiểu thêm</span> <i class="bi bi-chevron-right"></i></a>
+                            </div>
+                        </div>
+                    </div><!-- End Why Box -->
+
+                    <div class="col-lg-8 d-flex align-items-stretch">
+                        <div class="row gy-4" data-aos="fade-up" data-aos-delay="200">
+
+                            <div class="col-xl-4">
+                                <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+                                    <i class="bi bi-clipboard-data"></i>
+                                    <h4>@i.Title1</h4>
+                                    <p>@i.Description1</p>
+                                </div>
+                            </div><!-- End Icon Box -->
+
+                            <div class="col-xl-4" data-aos="fade-up" data-aos-delay="300">
+                                <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+                                    <i class="bi bi-gem"></i>
+                                    <h4>@i.Title2</h4>
+                                    <p>@i.Description2</p>
+                                </div>
+                            </div><!-- End Icon Box -->
+
+                            <div class="col-xl-4" data-aos="fade-up" data-aos-delay="400">
+                                <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+                                    <i class="bi bi-inboxes"></i>
+                                    <h4>@i.Title3</h4>
+                                    <p>@i.Description3</p>
+                                </div>
+                            </div><!-- End Icon Box -->
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- /Why Us Section -->
+    }
+}
+<!-- Features Section -->

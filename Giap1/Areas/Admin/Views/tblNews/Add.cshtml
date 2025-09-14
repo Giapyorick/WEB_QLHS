@@ -1,0 +1,92 @@
+﻿@model Giap1.Models.TblNews
+<main class="main">
+    <div class="container text-center">
+        <h1 class="mt-4 mb-4">Thêm bài viết</h1>
+
+        <div class="profile-card">
+            <form method="post" class="text-start">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mt-3">
+                            <label class="form-label">Tiêu đề</label>
+                            <input type="text" class="form-control" asp-for="Title" required />
+                        </div>
+                        <div class="form-group mt-3">
+                            <label class="form-label">Danh mục</label>
+                            <input type="text" class="form-control" asp-for="Category" required />
+                        </div>
+                        <div class="form-group mt-3">
+                            <label class="form-label">Trạng thái</label>
+                            <select class="form-control" asp-for="IsActive" required>
+                                <option value="true">True</option>
+                                <option value="false">False</option>
+                            </select>
+                        </div>
+                        <div class="form-group mt-3">
+                            <label class="form-label">Tác giả</label>
+                            <input type="text" class="form-control" asp-for="Author" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mt-3">
+                            <label class="form-label"> Mã thực đơn</label>
+                            <input type="text" class="form-control" asp-for="MenuID" required />
+                        </div>
+                        <div class="form-group mt-3">
+                            <label class="form-label"> Ảnh bìa</label>
+                            <input type="text" class="form-control" asp-for="ImgNews" required />
+                        </div>
+                        <div class="form-group mt-3">
+                            <label class="form-label">Liên kết</label>
+                            <input type="text" class="form-control" asp-for="Link" />
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mt-3">
+                                <label class="form-label">Nội dụng</label>
+                                <textarea class="form-control" asp-for="Contents" rows="3" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mt-3">
+                            <label class="form-label">Thứ tự</label>
+                            <input type="text" class="form-control" asp-for="PostOrder" required />
+                        </div>
+                    </div>
+                    
+                </div>
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <p>@error.ErrorMessage</p>
+                        }
+                    </div>
+                }
+                <div class="mt-4 text-center">
+                    <button type="submit" class="btn btn-primary px-5">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<style>
+    .profile-card {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        background-color: #f9f9f9;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .form-label {
+        font-weight: bold;
+    }
+</style>
